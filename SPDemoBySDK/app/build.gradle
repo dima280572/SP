@@ -1,0 +1,74 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    compileSdkVersion 30
+    buildToolsVersion "30.0.3"
+
+
+
+    defaultConfig {
+        applicationId "com.centerm.serialportdevdemo"
+        minSdkVersion 22
+        targetSdkVersion 29
+        versionCode 3
+        versionName "1.0.2"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures{
+        viewBinding true
+    }
+
+    signingConfigs {
+        centermsign {
+            keyAlias RELEASE_KEY_ALIAS
+            keyPassword RELEASE_KEY_PASSWORD
+            storeFile file(RELEASE_STORE_FILE)
+            storePassword RELEASE_STORE_PASSWORD
+        }
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        // Or, if you prefer, you can continue to check for errors in release builds,
+        // but continue the build even when errors are found:
+        abortOnError false
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.centermsign
+        }
+        debug {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.centermsign
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+     //修改生成的文件名
+     applicationVariants.all { variant ->
+         def time = new Date().format('yyyyMMdd')
+         variant.outputs.all {
+             outputFileName = "SPDemo_V" + defaultConfig.versionName + "_" + time + "_" + variant.buildType.name + ".apk"
+         }
+     }
+}
+
+dependencies {
+
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'com.google.android.material:material:1.3.0'
+    implementation files('libs\\CpaySDKLibV4.0.9.6_20231229.jar')
+    implementation 'com.github.mik3y:usb-serial-for-android:3.7.0'
+    api('de.mindpipe.android:android-logging-log4j:1.0.3')
+    api('log4j:log4j:1.2.17')
+}
